@@ -2,6 +2,7 @@
  * Client half of dsh-hexparse: a sidebar page with tabs for the same four
  * tools the agent calls. Data flows through the owner-only Host route
  * /api/hexparse/execute registered in index.js — one operation, two callers.
+ * Locale keys are flat (the locale service does not resolve dotted paths).
  */
 window.__ModuleLoader__.load({
   id: 'dsh-hexparse',
@@ -23,36 +24,30 @@ window.__ModuleLoader__.load({
         running: '执行中…',
         errorPrefix: '错误：',
         emptyResult: '结果将显示在这里',
-        tab: {
-          ipv6: 'IPv6 解析',
-          text2hex: '文本 → hex',
-          hex2text: 'hex → 文本',
-          source: '源码 → 字节',
-          scan: 'pattern 搜索',
-          dump: 'hexdump',
-        },
-        f: {
-          address: 'IPv6 地址（可带 %zone 与 /前缀）',
-          addressPh: '例如 fe80::1%eth0 或 2001:db8::/64',
-          input: '输入文本',
-          inputPh: '要转换的文字…',
-          srcInput: '源码片段',
-          srcPh: 'byte[] { 0x38, 0x84, 0x0C } 或 "\\x38\\x84" 或 38 84 0C…',
-          hexInput: '十六进制',
-          hexPh: '38 84 0C ?? 75（hex2text 不接受 ??）',
-          encoding: '编码',
-          style: '输出样式',
-          path: '文件绝对路径',
-          pathPh: 'C:\\path\\to\\file.exe',
-          pattern: 'pattern（空格分隔，?? 通配）',
-          patternPh: '38 84 0C ?? ?? 75 0E',
-          offset: '起始偏移（十进制）',
-          length: '长度（字节）',
-          maxMatches: '最大匹配数',
-          context: '上下文（字节）',
-        },
-        enc: { utf8: 'UTF-8', gbk: 'GBK', big5: 'Big5', shift_jis: 'Shift-JIS', euc_kr: 'EUC-KR', utf16le: 'UTF-16LE', utf16be: 'UTF-16BE', latin1: 'Latin-1' },
-        sty: { spaced: '空格分隔', compact: '紧凑', csharp: 'C# 0x,', js: 'JS \\x', ida: 'IDA NNh', csv: '逗号十进制' },
+        tabIpv6: 'IPv6 解析',
+        tabText2hex: '文本 → hex',
+        tabHex2text: 'hex → 文本',
+        tabSource: '源码 → 字节',
+        tabScan: 'pattern 搜索',
+        tabDump: 'hexdump',
+        fAddress: 'IPv6 地址（可带 %zone 与 /前缀）',
+        fAddressPh: '例如 fe80::1%eth0 或 2001:db8::/64',
+        fInput: '输入文本',
+        fInputPh: '要转换的文字…',
+        fSrcInput: '源码片段',
+        fSrcPh: 'byte[] { 0x38, 0x84, 0x0C } 或 \\x38\\x84 或 38 84 0C…',
+        fHexInput: '十六进制',
+        fHexPh: '38 84 0C ?? 75（hex2text 不接受 ??）',
+        fEncoding: '编码',
+        fStyle: '输出样式',
+        fPath: '文件绝对路径',
+        fPathPh: 'C:\\path\\to\\file.exe',
+        fPattern: 'pattern（空格分隔，?? 通配）',
+        fPatternPh: '38 84 0C ?? ?? 75 0E',
+        fOffset: '起始偏移（十进制）',
+        fLength: '长度（字节）',
+        fMaxMatches: '最大匹配数',
+        fContext: '上下文（字节）',
       },
       en: {
         panel: 'Hex tools',
@@ -62,41 +57,40 @@ window.__ModuleLoader__.load({
         running: 'Running…',
         errorPrefix: 'Error: ',
         emptyResult: 'Result appears here',
-        tab: {
-          ipv6: 'IPv6 parse',
-          text2hex: 'Text → hex',
-          hex2text: 'Hex → text',
-          source: 'Source → bytes',
-          scan: 'Pattern scan',
-          dump: 'Hexdump',
-        },
-        f: {
-          address: 'IPv6 address (optional %zone and /prefix)',
-          addressPh: 'e.g. fe80::1%eth0 or 2001:db8::/64',
-          input: 'Text',
-          inputPh: 'Text to convert…',
-          srcInput: 'Source snippet',
-          srcPh: 'byte[] { 0x38, 0x84, 0x0C } or "\\x38\\x84" or 38 84 0C…',
-          hexInput: 'Hex',
-          hexPh: '38 84 0C ?? 75 (hex2text rejects ??)',
-          encoding: 'Encoding',
-          style: 'Output style',
-          path: 'Absolute file path',
-          pathPh: 'C:\\path\\to\\file.exe',
-          pattern: 'Pattern (space-separated, ?? wildcard)',
-          patternPh: '38 84 0C ?? ?? 75 0E',
-          offset: 'Start offset (decimal)',
-          length: 'Length (bytes)',
-          maxMatches: 'Max matches',
-          context: 'Context (bytes)',
-        },
-        enc: { utf8: 'UTF-8', gbk: 'GBK', big5: 'Big5', shift_jis: 'Shift-JIS', euc_kr: 'EUC-KR', utf16le: 'UTF-16LE', utf16be: 'UTF-16BE', latin1: 'Latin-1' },
-        sty: { spaced: 'spaced', compact: 'compact', csharp: 'C# 0x,', js: 'JS \\x', ida: 'IDA NNh', csv: 'decimal csv' },
+        tabIpv6: 'IPv6 parse',
+        tabText2hex: 'Text → hex',
+        tabHex2text: 'Hex → text',
+        tabSource: 'Source → bytes',
+        tabScan: 'Pattern scan',
+        tabDump: 'Hexdump',
+        fAddress: 'IPv6 address (optional %zone and /prefix)',
+        fAddressPh: 'e.g. fe80::1%eth0 or 2001:db8::/64',
+        fInput: 'Text',
+        fInputPh: 'Text to convert…',
+        fSrcInput: 'Source snippet',
+        fSrcPh: 'byte[] { 0x38, 0x84, 0x0C } or \\x38\\x84 or 38 84 0C…',
+        fHexInput: 'Hex',
+        fHexPh: '38 84 0C ?? 75 (hex2text rejects ??)',
+        fEncoding: 'Encoding',
+        fStyle: 'Output style',
+        fPath: 'Absolute file path',
+        fPathPh: 'C:\\path\\to\\file.exe',
+        fPattern: 'Pattern (space-separated, ?? wildcard)',
+        fPatternPh: '38 84 0C ?? ?? 75 0E',
+        fOffset: 'Start offset (decimal)',
+        fLength: 'Length (bytes)',
+        fMaxMatches: 'Max matches',
+        fContext: 'Context (bytes)',
       },
     };
 
-    const TABS = ['ipv6', 'text2hex', 'hex2text', 'source', 'scan', 'dump'];
+    // Language-neutral option captions (avoid locale lookups for these).
+    const ENC = [['utf8', 'UTF-8'], ['gbk', 'GBK'], ['big5', 'Big5'], ['shift_jis', 'Shift-JIS'], ['euc_kr', 'EUC-KR'], ['utf16le', 'UTF-16LE'], ['utf16be', 'UTF-16BE'], ['latin1', 'Latin-1']];
+    const STY = [['spaced', '38 84 0C'], ['compact', '38840C'], ['csharp', '0x38, 0x84'], ['js', '\\x38\\x84'], ['ida', '38h 84h'], ['csv', '56,132']];
 
+    const TABS = [['ipv6', 'tabIpv6'], ['text2hex', 'tabText2hex'], ['hex2text', 'tabHex2text'], ['source', 'tabSource'], ['scan', 'tabScan'], ['dump', 'tabDump']];
+
+    // Theme-safe: brand-primary is white in this theme, so never pair it with #fff text.
     const styles = {
       page: { height: '100%', overflow: 'auto', background: 'var(--dsw-alias-bg-base)', color: 'var(--dsw-alias-label-primary)' },
       inner: { maxWidth: 860, margin: '0 auto', padding: '28px 24px 48px', display: 'flex', flexDirection: 'column', gap: 16 },
@@ -104,10 +98,11 @@ window.__ModuleLoader__.load({
       intro: { fontSize: 13, color: 'var(--dsw-alias-label-secondary)', lineHeight: 1.6 },
       tabs: { display: 'flex', flexWrap: 'wrap', gap: 6 },
       tab: (active) => ({
-        padding: '6px 12px', fontSize: 13, borderRadius: 8, cursor: 'pointer',
-        border: '1px solid var(--dsw-alias-border-l1)',
-        background: active ? 'var(--dsw-alias-brand-primary)' : 'var(--dsw-alias-bg-layer-1)',
-        color: active ? '#fff' : 'var(--dsw-alias-label-primary)',
+        padding: '6px 14px', fontSize: 13, borderRadius: 8, cursor: 'pointer',
+        border: active ? '1px solid var(--dsw-alias-label-primary)' : '1px solid var(--dsw-alias-border-l1)',
+        background: active ? 'var(--dsw-alias-label-primary)' : 'var(--dsw-alias-bg-layer-1)',
+        color: active ? 'var(--dsw-alias-bg-base)' : 'var(--dsw-alias-label-primary)',
+        fontWeight: active ? 600 : 400,
       }),
       card: { background: 'var(--dsw-alias-bg-layer-1)', border: '1px solid var(--dsw-alias-border-l1)', borderRadius: 12, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 },
       label: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)', marginBottom: 4, display: 'block' },
@@ -115,8 +110,8 @@ window.__ModuleLoader__.load({
       row: { display: 'flex', gap: 12, flexWrap: 'wrap' },
       grow: { flex: '1 1 200px' },
       button: (busy) => ({
-        alignSelf: 'flex-start', padding: '8px 20px', fontSize: 13, fontWeight: 600, borderRadius: 8, border: 'none', cursor: busy ? 'default' : 'pointer',
-        background: 'var(--dsw-alias-brand-primary)', color: '#fff', opacity: busy ? 0.6 : 1,
+        alignSelf: 'flex-start', padding: '8px 22px', fontSize: 13, fontWeight: 600, borderRadius: 8, border: 'none', cursor: busy ? 'default' : 'pointer',
+        background: 'var(--dsw-alias-label-primary)', color: 'var(--dsw-alias-bg-base)', opacity: busy ? 0.6 : 1,
       }),
       result: {
         margin: 0, padding: 12, fontSize: 12.5, lineHeight: 1.55, whiteSpace: 'pre', overflowX: 'auto',
@@ -126,27 +121,28 @@ window.__ModuleLoader__.load({
         color: 'var(--dsw-alias-label-primary)',
       },
       error: { color: 'var(--dsw-alias-state-error-primary)' },
+      hint: { color: 'var(--dsw-alias-label-secondary)' },
     };
 
-    function Field({ label, children }) {
-      return h('div', { style: styles.grow }, h('label', { style: styles.label }, label), children);
+    function Field(props) {
+      return h('div', { style: styles.grow }, h('label', { style: styles.label }, props.label), props.children);
     }
 
-    function TextField({ label, value, onChange, placeholder, multiline }) {
-      return h(Field, { label },
-        multiline
-          ? h('textarea', { rows: 4, style: { ...styles.input, resize: 'vertical' }, value, placeholder, onChange: (e) => onChange(e.target.value) })
-          : h('input', { type: 'text', style: styles.input, value, placeholder, onChange: (e) => onChange(e.target.value) }));
+    function TextField(props) {
+      return h(Field, { label: props.label },
+        props.multiline
+          ? h('textarea', { rows: 4, style: Object.assign({}, styles.input, { resize: 'vertical' }), value: props.value, placeholder: props.placeholder, onChange: function (e) { props.onChange(e.target.value); } })
+          : h('input', { type: 'text', style: styles.input, value: props.value, placeholder: props.placeholder, onChange: function (e) { props.onChange(e.target.value); } }));
     }
 
-    function SelectField({ label, value, onChange, options }) {
-      return h(Field, { label },
-        h('select', { style: styles.input, value, onChange: (e) => onChange(e.target.value) },
-          options.map((o) => h('option', { key: o[0], value: o[0] }, o[1]))));
+    function SelectField(props) {
+      return h(Field, { label: props.label },
+        h('select', { style: styles.input, value: props.value, onChange: function (e) { props.onChange(e.target.value); } },
+          props.options.map(function (o) { return h('option', { key: o[0], value: o[0] }, o[1]); })));
     }
 
     function PanelIcon({ size }) {
-      const s = size ?? 16;
+      const s = size || 16;
       return h('svg', { viewBox: '0 0 36 36', width: s, height: s, 'aria-hidden': true, style: { display: 'block', flex: '0 0 auto' } },
         h('rect', { x: 4, y: 6, width: 28, height: 24, rx: 5, fill: 'none', stroke: 'currentColor', strokeWidth: 2.6 }),
         h('text', { x: 18, y: 23, 'text-anchor': 'middle', fontSize: 12, fontWeight: 700, fill: 'currentColor', fontFamily: 'monospace' }, '0x'));
@@ -161,9 +157,9 @@ window.__ModuleLoader__.load({
         address: '', text: '', hex: '', src: '', encoding: 'utf8', style: 'spaced',
         path: '', pattern: '', offset: '0', length: '256', maxMatches: '100', context: '16',
       });
-      const set = useCallback((k) => (v) => setF((prev) => ({ ...prev, [k]: v })), []);
+      const set = useCallback(function (k) { return function (v) { setF(function (prev) { const n = Object.assign({}, prev); n[k] = v; return n; }); }; }, []);
 
-      const run = useCallback(async () => {
+      const run = useCallback(async function () {
         setBusy(true); setErr(null);
         let payload;
         try {
@@ -190,59 +186,62 @@ window.__ModuleLoader__.load({
       }, [tab, f]);
 
       const forms = {
-        ipv6: [h(TextField, { key: 'a', label: t('f.address'), value: f.address, onChange: set('address'), placeholder: t('f.addressPh') })],
-        'text2hex': [
-          h(TextField, { key: 't', label: t('f.input'), value: f.text, onChange: set('text'), multiline: true }),
+        ipv6: [h(TextField, { key: 'a', label: t('fAddress'), value: f.address, onChange: set('address'), placeholder: t('fAddressPh') })],
+        text2hex: [
+          h(TextField, { key: 't', label: t('fInput'), value: f.text, onChange: set('text'), multiline: true, placeholder: t('fInputPh') }),
           h('div', { key: 'o', style: styles.row },
-            h(SelectField, { label: t('f.encoding'), value: f.encoding, onChange: set('encoding'), options: Object.keys(DICT.zh.enc).map((k) => [k, DICT.zh.enc[k]]) }),
-            h(SelectField, { label: t('f.style'), value: f.style, onChange: set('style'), options: Object.keys(DICT.zh.sty).map((k) => [k, DICT.zh.sty[k]]) })),
+            h(SelectField, { label: t('fEncoding'), value: f.encoding, onChange: set('encoding'), options: ENC }),
+            h(SelectField, { label: t('fStyle'), value: f.style, onChange: set('style'), options: STY })),
         ],
         hex2text: [
-          h(TextField, { key: 'h', label: t('f.hexInput'), value: f.hex, onChange: set('hex'), multiline: true, placeholder: t('f.hexPh') }),
-          h(SelectField, { key: 'e', label: t('f.encoding'), value: f.encoding, onChange: set('encoding'), options: Object.keys(DICT.zh.enc).map((k) => [k, DICT.zh.enc[k]]) }),
+          h(TextField, { key: 'h', label: t('fHexInput'), value: f.hex, onChange: set('hex'), multiline: true, placeholder: t('fHexPh') }),
+          h(SelectField, { key: 'e', label: t('fEncoding'), value: f.encoding, onChange: set('encoding'), options: ENC }),
         ],
-        source: [h(TextField, { key: 's', label: t('f.srcInput'), value: f.src, onChange: set('src'), multiline: true, placeholder: t('f.srcPh') })],
+        source: [h(TextField, { key: 's', label: t('fSrcInput'), value: f.src, onChange: set('src'), multiline: true, placeholder: t('fSrcPh') })],
         scan: [
-          h(TextField, { key: 'p', label: t('f.path'), value: f.path, onChange: set('path'), placeholder: t('f.pathPh') }),
-          h(TextField, { key: 'q', label: t('f.pattern'), value: f.pattern, onChange: set('pattern'), placeholder: t('f.patternPh') }),
+          h(TextField, { key: 'p', label: t('fPath'), value: f.path, onChange: set('path'), placeholder: t('fPathPh') }),
+          h(TextField, { key: 'q', label: t('fPattern'), value: f.pattern, onChange: set('pattern'), placeholder: t('fPatternPh') }),
           h('div', { key: 'o', style: styles.row },
-            h(TextField, { label: t('f.maxMatches'), value: f.maxMatches, onChange: set('maxMatches') }),
-            h(TextField, { label: t('f.context'), value: f.context, onChange: set('context') })),
+            h(TextField, { label: t('fMaxMatches'), value: f.maxMatches, onChange: set('maxMatches') }),
+            h(TextField, { label: t('fContext'), value: f.context, onChange: set('context') })),
         ],
         dump: [
-          h(TextField, { key: 'p', label: t('f.path'), value: f.path, onChange: set('path'), placeholder: t('f.pathPh') }),
+          h(TextField, { key: 'p', label: t('fPath'), value: f.path, onChange: set('path'), placeholder: t('fPathPh') }),
           h('div', { key: 'o', style: styles.row },
-            h(TextField, { label: t('f.offset'), value: f.offset, onChange: set('offset') }),
-            h(TextField, { label: t('f.length'), value: f.length, onChange: set('length') })),
+            h(TextField, { label: t('fOffset'), value: f.offset, onChange: set('offset') }),
+            h(TextField, { label: t('fLength'), value: f.length, onChange: set('length') })),
         ],
       };
 
       return h('div', { style: styles.page }, h('div', { style: styles.inner },
         h('div', { style: styles.title }, t('title')),
         h('div', { style: styles.intro }, t('intro')),
-        h('div', { style: styles.tabs }, TABS.map((id) => h('button', {
-          key: id, style: styles.tab(tab === id), onClick: () => { setTab(id); setOut(null); setErr(null); },
-        }, t('tab.' + id)))),
+        h('div', { style: styles.tabs }, TABS.map(function (pair) {
+          return h('button', {
+            key: pair[0], style: styles.tab(tab === pair[0]),
+            onClick: function () { setTab(pair[0]); setOut(null); setErr(null); },
+          }, t(pair[1]));
+        })),
         h('div', { style: styles.card },
           ...forms[tab],
           h('button', { style: styles.button(busy), disabled: busy, onClick: run }, busy ? t('running') : t('run'))),
         err !== null
-          ? h('pre', { style: { ...styles.result, ...styles.error } }, t('errorPrefix') + err)
-          : h('pre', { style: styles.result }, out === null ? (h('span', { style: { color: 'var(--dsw-alias-label-secondary)' } }, t('emptyResult'))) : out),
+          ? h('pre', { style: Object.assign({}, styles.result, styles.error) }, t('errorPrefix') + err)
+          : h('pre', { style: styles.result }, out === null ? h('span', { style: styles.hint }, t('emptyResult')) : out),
       ));
     }
 
     return {
       inject: ['slots', 'locale'],
       apply(ctx) {
-        ctx.effect(() => ctx.locale.register(NS, DICT), 'hexparse: dictionaries');
+        ctx.effect(function () { return ctx.locale.register(NS, DICT); }, 'hexparse: dictionaries');
         const t = ctx.locale.bind(NS);
-        ctx.slots.inject('main', () => ctx.slots.register({
-          name: 'main', key: PANEL_ID, locale: NS, inject: () => ({ t }),
-        }, HexPage));
-        ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
-          name: 'sidebar.panellist', id: PANEL_ID, order: 30, label: () => t('panel'), locale: NS,
-        }, PanelIcon));
+        ctx.slots.inject('main', function () { return ctx.slots.register({
+          name: 'main', key: PANEL_ID, locale: NS, inject: function () { return { t }; },
+        }, HexPage); });
+        ctx.slots.inject('sidebar.panellist', function () { return ctx.slots.register({
+          name: 'sidebar.panellist', id: PANEL_ID, order: 30, label: function () { return t('panel'); }, locale: NS,
+        }, PanelIcon); });
       },
     };
   },

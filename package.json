@@ -1,8 +1,8 @@
 {
   "name": "dsh-hexparse",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
-  "description": "DeepSeek Harness plugin: agent tools for reverse analysis and network engineering — source-code byte literals to hex, wildcard pattern scanning in binaries, hexdump, and full IPv6 parsing. Ships a sidebar page sharing the same implementations.",
+  "description": "DeepSeek Harness plugin: agent tools for reverse analysis and network engineering 鈥?source-code byte literals to hex, wildcard pattern scanning in binaries, hexdump, and full IPv6 parsing. Ships a sidebar page sharing the same implementations.",
   "keywords": ["deepseek-harness", "dsh", "cordis", "plugin", "hex", "reverse-engineering", "pattern-scan", "ipv6"],
   "license": "MIT",
   "author": "life114",
