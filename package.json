@@ -1,11 +1,11 @@
 {
   "name": "dsh-hexparse",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "DeepSeek Harness plugin: agent tools for reverse analysis and network engineering — source-code byte literals to hex, wildcard pattern scanning in binaries, hexdump, and full IPv6 parsing.",
+  "description": "DeepSeek Harness plugin: agent tools for reverse analysis and network engineering — source-code byte literals to hex, wildcard pattern scanning in binaries, hexdump, and full IPv6 parsing. Ships a sidebar page sharing the same implementations.",
   "keywords": ["deepseek-harness", "dsh", "cordis", "plugin", "hex", "reverse-engineering", "pattern-scan", "ipv6"],
   "license": "MIT",
-  "author": "hzh114514",
+  "author": "life114",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/life114/dsh-hexparse.git"
@@ -14,11 +14,19 @@
   "bugs": { "url": "https://github.com/life114/dsh-hexparse/issues" },
   "exports": {
     ".": "./index.js",
+    "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
-  "files": ["index.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md", "LICENSE"],
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md", "LICENSE"],
   "engines": { "dsh": ">=0.3.0-rc.2" },
   "dependencies": { "iconv-lite": "^0.6.3" },
-  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-layout", "@deepseek-ai/dsh-client-ui-sidebar"]
+    }
+  }
 }

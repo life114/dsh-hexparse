@@ -11,6 +11,10 @@ Agent tools for reverse analysis and network engineering, registered directly in
 | `hexdump` | Canonical `offset | hex | ASCII` dump of any file region. |
 | `ipv6_parse` | Full IPv6 breakdown: expanded / RFC 5952 compressed forms, 16 bytes, bit groups, type classification (GUA, link-local, ULA, multicast+scope, loopback, IPv4-mapped, 6to4, Teredo, NAT64, documentation), zone id, and with `/prefix` the network address, mask, range, wildcard and size. |
 
+## Sidebar page
+
+The plugin also registers a **Hex tools** panel in the sidebar: tabs for IPv6 parsing, text/source ↔ hex conversion, pattern scanning, and hexdump — running the exact same implementations the agent tools use (owner-only fetch route /api/hexparse/execute).
+
 ## Typical flow (reverse analysis)
 
 1. Grab a `byte[] { 0x38, 0x84, 0x0C, ... }` from the target's source → `hex_convert(direction=source2bytes)`

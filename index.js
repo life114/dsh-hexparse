@@ -5,7 +5,7 @@
 import iconv from 'iconv-lite';
 import fs from 'node:fs/promises';
 
-export const inject = ['tools'];
+export const inject = ['tools', 'connection'];
 
 /* ---------------- shared helpers ---------------- */
 
@@ -492,13 +492,34 @@ const ipv6Parse = {
 
 /* ---------------- registration ---------------- */
 
+const TOOL_LIST = [hexConvert, patternScan, hexdump, ipv6Parse];
+
 export function apply(ctx) {
   ctx.effect(() => {
     const offs = [];
-    offs.push(ctx.tools.register(hexConvert));
-    offs.push(ctx.tools.register(patternScan));
-    offs.push(ctx.tools.register(hexdump));
-    offs.push(ctx.tools.register(ipv6Parse));
+    for (const tool of TOOL_LIST) offs.push(ctx.tools.register(tool));
     return () => offs.forEach((f) => f());
   }, 'dsh-hexparse: tools');
+  // The sidebar page runs the very same tool implementations over an owner-only fetch route.
+  ctx.effect(() => ctx.connection.fetch.register({
+    path: '/api/hexparse/execute',
+    methods: ['POST'],
+    requestBody: 'buffered',
+    fetch: async (request) => {
+      let body;
+      try { body = await request.json(); } catch { return jsonResponse(400, { error: 'invalid-json' }); }
+      const tool = TOOL_LIST.find((t) => t.name === body?.tool);
+      if (!tool) return jsonResponse(400, { error: 'unknown-tool' });
+      try {
+        const result = await tool.execute(body.args ?? {}, {});
+        return jsonResponse(200, result);
+      } catch (error) {
+        return jsonResponse(200, { error: error instanceof Error ? error.message : String(error) });
+      }
+    },
+  }), 'dsh-hexparse: page route');
+}
+
+function jsonResponse(status, body) {
+  return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 }
