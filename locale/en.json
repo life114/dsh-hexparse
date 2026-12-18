@@ -1,6 +1,0 @@
-{
-  "meta": {
-    "title": "Hex & IPv6 analysis toolkit",
-    "description": "Agent tools for reverse analysis: convert text and source-code byte literals to hex, extract byte arrays from C/C#/Java/JS/Python snippets and IDA patterns, scan binary files for wildcard byte patterns, dump file regions as hex, and fully parse IPv6 addresses and prefixes (type, scope, zone, CIDR range). Read-only, no network. Ships a sidebar page (Hex tools) with tabs sharing the same implementations."
-  }
-}

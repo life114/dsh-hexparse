@@ -1,4 +1,4 @@
-﻿- insert:
+- insert:
     - id: dsh-hexparse
       name: 'dsh-hexparse'
       config: {}
