@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "十六进制与 IPv6 解析工具箱",
+    "description": "面向逆向分析的 agent 工具：文本与源码字节字面量转十六进制（支持 C/C#/Java/JS/Python 数组、\\xNN 转义、IDA NNh、十进制列表），在二进制文件中搜索带 ?? 通配的字节 pattern，按区域输出 hexdump，以及完整解析 IPv6 地址与前缀（类型、作用域、zone、CIDR 范围）。只读，不联网。"
+  }
+}
